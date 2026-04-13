@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Whispers from Kharlita</title>
+
+<style>
+/* FULL SCREEN FIX */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(-45deg, #dff3ff, #cfeeff, #e6f4ff, #b8e2ff);
+  background-size: 400% 400%;
+  animation: bg 12s ease infinite;
+  color: #1f3b57;
+}
+
+@keyframes bg {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* LAYOUT */
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.hidden { display: none !important; }
+
+h1, h2 {
+  color: #4ea3e3;
+  margin-bottom: 20px;
+}
+
+/* INPUT */
+input {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #a8d8ff;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+/* BUTTONS */
+button {
+  padding: 12px 18px;
+  margin: 6px;
+  border: none;
+  border-radius: 15px;
+  background: #a8d8ff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #86c8ff;
+}
+
+/* ICON BOX (NEW BORDER SYSTEM 💙) */
+.iconBox {
+  width: 260px;
+  padding: 20px;
+  margin: 15px;
+  border: 2px solid #7ec8ff;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.6);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.iconBox:hover {
+  transform: scale(1.03);
+  background: rgba(255,255,255,0.8);
+}
+
+.icon {
+  font-size: 55px;
+}
+
+/* VINYL (REALISTIC STRUCTURE 💿) */
+.vinyl {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  margin: 20px auto;
+  background:
+    radial-gradient(circle at center, #111 20%, #000 40%, #111 60%, #000 100%);
+  border: 4px solid #333;
+  position: relative;
+  animation: spin 4s linear infinite;
+}
+
+.vinyl::after {
+  content: "";
+  width: 35px;
+  height: 35px;
+  background: #a8d8ff;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+  from {transform: rotate(0deg);}
+  to {transform: rotate(360deg);}
+}
+
+/* TYPEWRITER */
+.typewriter {
+  border-right: 2px solid #4ea3e3;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: typing 4s steps(40,end) forwards;
+}
+
+@keyframes typing {
+  from {width: 0;}
+  to {width: 100%;}
+}
+
+/* NAV BUTTON ROW */
+.nav {
+  margin-top: 20px;
+}
+
+/* FINAL SCREEN */
+#finalScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div class="container" id="lock">
+  <h1>Whispers from Kharlita 💙</h1>
+  <input type="password" id="mainPass">
+  <button onclick="openSite()">Open</button>
+</div>
+
+<!-- HOME -->
+<div class="container hidden" id="home">
+  <h2>Choose an icon ✨</h2>
+
+  <div class="iconBox" onclick="goLetter()">
+    <div class="icon">💌</div>
+    <p>Kharlita’s gentle whisper</p>
+  </div>
+
+  <div class="iconBox" onclick="goSong()">
+    <div class="icon">🎵</div>
+    <p>A song that reminds me of you</p>
+  </div>
+</div>
+
+<!-- LETTER -->
+<div class="container hidden" id="letter">
+  <h2>Kharlita’s gentle whisper 💙</h2>
+  <p class="typewriter">(Your letter goes here 💌)</p>
+
+  <div class="nav">
+    <button onclick="backHome()">⬅ Back</button>
+    <button onclick="finish()">Finish Reading 💙</button>
+  </div>
+</div>
+
+<!-- SONG -->
+<div class="container hidden" id="song">
+  <h2>SUMMER – Brockhampton 🎶</h2>
+
+  <div class="vinyl"></div>
+
+  <iframe style="border-radius:12px"
+    src="https://open.spotify.com/embed/track/66dQdXAbtuPdSasezCQVZE"
+    width="300" height="80"
+    frameborder="0"></iframe>
+
+  <div class="nav">
+    <button onclick="backHome()">⬅ Back</button>
+    <button onclick="finish()">Finish Reading 💙</button>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div id="finalScreen" class="hidden">
+  <h1>Thank you for reading it all 💙</h1>
+
+  <iframe style="border-radius:12px"
+    src="https://open.spotify.com/embed/track/29eiVZ3R6iJcXB01dOAl6H"
+    width="300" height="80"
+    frameborder="0"></iframe>
+</div>
+
+<script>
+
+let done = 0;
+
+/* OPEN */
+function openSite() {
+  if (document.getElementById("mainPass").value === "021826") {
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+  } else alert("Wrong 😭");
+}
+
+/* NAV */
+function goLetter() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("letter").classList.remove("hidden");
+}
+
+function goSong() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("song").classList.remove("hidden");
+}
+
+function backHome() {
+  document.getElementById("letter").classList.add("hidden");
+  document.getElementById("song").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+}
+
+/* FINISH */
+function finish() {
+  done++;
+
+  if (done >= 2) {
+    document.getElementById("letter").classList.add("hidden");
+    document.getElementById("song").classList.add("hidden");
+    document.getElementById("finalScreen").classList.remove("hidden");
+  }
+}
+
+</script>
+
+</body>
+</html>
